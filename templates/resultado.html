@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Resultados de la Prueba</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f6fa; padding: 20px; }
+        .container { background: white; padding: 30px; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); max-width: 800px; margin: auto; }
+        h1 { color: #2F75B5; text-align: center; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { padding: 12px; border: 1px solid #ddd; text-align: left; }
+        th { background-color: #2F75B5; color: white; }
+        .decision { margin-top: 20px; padding: 15px; border-radius: 5px; font-weight: bold; text-align: center; }
+        .rechazar { background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .no-rechazar { background-color: #fff3cd; color: #856404; border: 1px solid #ffeeba; }
+        .back-btn { display: inline-block; margin-top: 20px; text-decoration: none; background: #2F75B5; color: white; padding: 10px 15px; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Resultados de la Prueba de Hipótesis</h1>
+        <p><strong>Caso seleccionado:</strong> {{ res.caso }}</p>
+        <p><strong>Variable analizada:</strong> {{ res.variable }}</p>
+
+        <table>
+            <tr>
+                <th>Parámetro</th>
+                <th>{{ res.nombre_g1 }}</th>
+                <th>{{ res.nombre_g2 }}</th>
+            </tr>
+            <tr>
+                <td>Tamaño de muestra (n)</td>
+                <td>{{ res.n1 }}</td>
+                <td>{{ res.n2 }}</td>
+            </tr>
+            <tr>
+                <td>Media muestral</td>
+                <td>{{ res.media1 }}</td>
+                <td>{{ res.media2 }}</td>
+            </tr>
+        </table>
+
+        <table style="margin-top: 20px;">
+            <tr>
+                <th>Estadístico de Prueba (t)</th>
+                <th>Valor p</th>
+                <th>Nivel de significancia (α)</th>
+            </tr>
+            <tr>
+                <td>{{ res.t_stat }}</td>
+                <td>{{ res.p_valor }}</td>
+                <td>{{ res.alpha }}</td>
+            </tr>
+        </table>
+
+        <div class="decision {{ 'rechazar' if res.decision == 'Rechazar H0' else 'no-rechazar' }}">
+            Decisión: <strong>{{ res.decision }}</strong>
+        </div>
+
+        <h3>Conclusión General:</h3>
+        <p>
+            {% if res.decision == 'Rechazar H0' %}
+                Con un nivel de significancia del 5%, se rechaza la hipótesis nula. Existe evidencia estadística suficiente para afirmar que el grupo <strong>{{ res.nombre_g1 }}</strong> tiene un promedio significativamente mayor de <strong>{{ res.variable }}</strong> en comparación con <strong>{{ res.nombre_g2 }}</strong>.
+            {% else %}
+                Con un nivel de significancia del 5%, no se rechaza la hipótesis nula. No existe evidencia estadística suficiente para afirmar que el grupo <strong>{{ res.nombre_g1 }}</strong> tenga un promedio mayor de <strong>{{ res.variable }}</strong> que el grupo <strong>{{ res.nombre_g2 }}</strong>. Las diferencias observadas pueden deberse al azar.
+            {% endif %}
+        </p>
+
+        <a href="/" class="back-btn">Volver a intentar</a>
+    </div>
+</body>
+</html>
